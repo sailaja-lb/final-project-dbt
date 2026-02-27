@@ -1,0 +1,68 @@
+version: 2
+
+models:
+
+  - name: int_stations
+    description: "Normalized station data with status and capacity categories."
+    columns:
+      - name: station_id
+        description: "Natural station identifier."
+        tests:
+          - not_null
+      - name: station_status_normalized
+        description: "Normalized station status."
+        tests:
+          - not_null
+
+  - name: int_bike_status
+    description: "Latest bike status with normalized fields."
+    columns:
+      - name: bike_id
+        description: "Natural bike identifier."
+        tests:
+          - not_null
+
+  - name: int_rentals_clean
+    description: "Validated rentals with corrected duration and standardized fields."
+    columns:
+      - name: rental_key
+        description: "Surrogate key for rental."
+        tests:
+          # - unique
+          - not_null
+      - name: rental_id
+        description: "Natural rental identifier."
+        tests:
+          - not_null
+          # - unique
+      - name: bike_id
+        description: "Foreign key to bikes."
+        tests:
+          - not_null
+          
+      - name: station_start_id
+        description: "Foreign key to stations."
+        tests:
+          - not_null
+         
+      - name: station_end_id
+        description: "Foreign key to stations."
+        tests:
+          - not_null
+          
+      - name: route_type
+        description: "Route classification."
+        # tests:
+        #   - accepted_values:
+        #       arguments: ["scenic", "commute", "unknown"]
+      - name: duration_min
+        description: "Corrected rental duration in minutes."
+        # tests:
+        #   - not_null
+        #   - expression_is_true:
+        #       arguments: "duration_min BETWEEN 1 AND 180"
+      - name: end_time
+        description: "Rental end timestamp."
+        # tests:
+        #   - expression_is_true:
+        #       arguments: "end_time >= start_time"

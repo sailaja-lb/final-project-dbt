@@ -1,0 +1,104 @@
+version: 2
+
+models:
+
+  - name: stg_stations
+    description: "Cleaned and typed station data from Kafka/S3."
+    columns:
+      - name: station_id
+        description: "Unique station identifier from the raw feed."
+        tests:
+          - not_null
+
+      # - name: name
+      #   description: "Station name."
+      #   tests:
+      #     - not_null
+
+      - name: latitude
+        description: "Latitude coordinate."
+        # tests:
+        #   - not_null
+        #   - expression_is_true:
+        #       arguments:
+        #         expression: "latitude BETWEEN -90 AND 90"
+
+      - name: longitude
+        description: "Longitude coordinate."
+        # tests:
+        #   - not_null
+        #   - expression_is_true:
+        #       arguments:
+        #         expression: "longitude BETWEEN -180 AND 180"
+
+
+      # - name: status
+      #   description: "Raw station status string."
+      #   tests:
+      #     - accepted_values:
+      #         value_set: ["active", "inactive", "maintenance"]
+
+      - name: capacity
+        description: "Station capacity."
+        # tests:
+        #   - not_null
+        #   - expression_is_true:
+        #       arguments:
+        #         expression: "capacity BETWEEN 5 AND 50"
+
+
+
+  - name: stg_bike_status
+    description: "Latest bike status events from Kafka/S3."
+    columns:
+      - name: bike_id
+        description: "Unique bike identifier."
+        tests:
+          - not_null
+
+      # - name: status
+      #   description: "Bike availability status."
+      #   tests:
+      #     - accepted_values:
+      #         value_set: ["available", "in_maintenance", "charging"]
+
+      - name: battery_level
+        description: "Battery percentage for e-bikes."
+        # tests:
+        #   - expression_is_true:
+        #       arguments:
+        #         expression: "battery_level BETWEEN 0 AND 100 OR battery_level IS NULL"
+
+        #   - expression_is_true:
+        #       arguments:
+        #         expression: "status != 'in_maintenance' OR battery_level IS NULL"
+
+
+  - name: stg_bike_rentals
+    description: "Raw rental events with typed fields."
+    columns:
+      - name: rental_id
+        description: "Unique rental identifier."
+        tests:
+          - not_null
+
+      - name: bike_id
+        description: "Bike used for the rental."
+        tests:
+          - not_null
+
+      - name: start_time
+        description: "Rental start timestamp."
+        tests:
+          - not_null
+
+      - name: end_time
+        description: "Rental end timestamp."
+        tests:
+          - not_null
+
+      # - name: user_type
+      #   description: "Subscriber or casual rider."
+      #   tests:
+      #     - accepted_values:
+      #         value_set: ["subscriber", "casual"]

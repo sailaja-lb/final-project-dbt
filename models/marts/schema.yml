@@ -1,0 +1,64 @@
+version: 2
+
+models:
+
+  - name: dim_stations
+    description: "Dimension table of active stations with geospatial coordinates."
+    columns:
+      - name: station_id
+        description: "Natural station identifier."
+        tests:
+          - unique
+          - not_null
+      - name: lat_long
+        description: "Snowflake GEOGRAPHY point for mapping."
+
+  - name: dim_bikes
+    description: "Dimension table of bikes with latest status."
+    columns:
+      - name: bike_key
+        description: "Surrogate key for bike."
+        tests:
+          - unique
+          - not_null
+      - name: bike_id
+        description: "Natural bike identifier."
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_rentals_summary
+    description: "Hourly aggregated rental metrics per station."
+    # tests:
+    #   - dbt_utils.unique_combination_of_columns:
+    #       arguments:
+    #         - station_id
+    #         - hour
+
+
+    columns:
+      - name: station_id
+        description: "Foreign key to dim_stations."
+        tests:
+          - not_null
+          
+      - name: hour
+        description: "Hour of rental activity."
+        tests:
+          - not_null
+      - name: total_rentals
+        description: "Total rentals in the hour."
+        tests:
+          - not_null
+      - name: avg_duration_min
+        description: "Average rental duration."
+        tests:
+          - not_null
+      - name: subscriber_count
+        description: "Subscriber rentals."
+        tests:
+          - not_null
+      - name: casual_count
+        description: "Casual rentals."
+        tests:
+          - not_null

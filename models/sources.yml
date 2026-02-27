@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw
+    database: RBG_COHORT_FINAL
+    schema: SLAKKAKULA
+    tables:
+      - name: bike_status_raw
+        identifier: BIKE_STATUS_RAW
+      - name: bike_rentals_raw
+        identifier: BIKE_RENTALS_RAW
+      - name: stations_raw
+        identifier: STATIONS_RAW
